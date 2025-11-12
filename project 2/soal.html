@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apakah Kamu Bahagia?</title>
+  <link rel="stylesheet" href="desain.css">
+</head>
+<body>
+  <audio id="backgroundAudio" autoplay loop>
+    <source src="ssstik.io_1762925694000.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="container" role="main">
+    <h1>Permainan Singkat: Temukan Kebahagiaan</h1>
+    <p class="lead">Klik pilihan yang paling sesuai. Teruskan sampai jawabannya: <strong>"Kamu bahagia"</strong>.</p>
+
+    <div id="content">
+      <div class="question" id="question">Apakah kamu bahagia sekarang?</div>
+      <div class="choices">
+        <button class="choice primary" id="optA">Ya, aku bahagia</button>
+        <button class="choice secondary" id="optB">Belum, belum nih</button>
+      </div>
+      <div class="meta" id="meta">Pertanyaan ke <span id="qnum">1</span></div>
+    </div>
+
+    <div id="finalArea" style="display:none">
+      <div class="final">Kamu bahagia 🎉</div>
+      <div class="tiny">Terima kasih sudah bermain — semoga benar‑benar bahagia ya.</div>
+      <button class="reset" id="resetBtn">Main lagi</button>
+    </div>
+  </div>
+
+  <script>
+    // daftar variasi pertanyaan
+    const questions = [
+      'Apakah kamu bahagia sekarang?',
+      'Apakah hatimu terasa ringan hari ini?',
+      'Apakah ada senyum di wajahmu sekarang?',
+      'Apakah kamu merasa damai saat ini?',
+      'Apakah ada sesuatu yang membuatmu tersenyum hari ini?',
+      'Apakah hatimu penuh rasa syukur sekarang?',
+      'Apakah pagi ini kamu merasa baik-baik saja?',
+      'Apakah hari ini cukup menyenangkan untukmu?'
+    ];
+
+    // pilihan-pilihan pasangan (A selalu menuju kebahagiaan, B melanjutkan pertanyaan)
+    // agar pemain harus memilih A agar sampai akhir. Jika pilih B, sistem lanjut ke pertanyaan berikutnya.
+
+    const questionEl = document.getElementById('question');
+    const optA = document.getElementById('optA');
+    const optB = document.getElementById('optB');
+    const qnum = document.getElementById('qnum');
+    const content = document.getElementById('content');
+    const finalArea = document.getElementById('finalArea');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let idx = 0; // indeks pertanyaan sekarang
+    let counter = 1;
+
+    function showQuestion(i){
+      questionEl.textContent = questions[i % questions.length];
+      qnum.textContent = counter;
+      // opsi A adalah selalu 'Ya, aku bahagia' (menuju akhir)
+      optA.textContent = 'Ya, aku bahagia';
+      // opsi B variasi teks (buat natural)
+      const altB = [
+        'Belum, belum nih',
+        'Belum terasa',
+        'Kurang ya',
+        'Masih ragu',
+        'Belum sepenuhnya'
+      ];
+      // pilih random untuk B
+      optB.textContent = altB[Math.floor(Math.random()*altB.length)];
+    }
+
+    // ketika pemain pilih A -> akhir bahagia
+    optA.addEventListener('click', ()=>{
+      content.style.display='none';
+      finalArea.style.display='block';
+      // bisa tambahkan confetti sederhana (CSS/emoji) — ringkas dan aman
+      document.querySelector('.final').textContent = 'Kamu bahagia 🎉';
+      // Trigger emoji rain effect
+      createEmojiRain();
+    });
+
+    // ketika pemain pilih B -> lanjut ke pertanyaan berikutnya
+    optB.addEventListener('click', ()=>{
+      idx = (idx + 1) % questions.length;
+      counter++;
+      showQuestion(idx);
+      // sedikit visual feedback
+      optB.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:280});
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      idx = 0; counter = 1;
+      showQuestion(idx);
+      finalArea.style.display='none';
+      content.style.display='block';
+    });
+
+    // inisialisasi
+    showQuestion(0);
+
+    function createEmojiRain() {
+      const emojiRain = document.createElement('div');
+      emojiRain.className = 'emoji-rain';
+      document.body.appendChild(emojiRain);
+
+      const emojis = ['😊', '🎉', '❤️', '🌟', '😄', '🥳', '💖', '✨', '😍', '🌈', '🍀', '🌸', '⭐', '💫', '🎊', '🥰'];
+      const numEmojis = 500; // Increased number of emojis for more effect
+
+      for (let i = 0; i < numEmojis; i++) {
+        const emoji = document.createElement('div');
+        emoji.className = 'emoji';
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * 100 + '%';
+        emoji.style.animationDelay = Math.random() * 2 + 's';
+        emoji.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        emojiRain.appendChild(emoji);
+      }
+
+      // Remove emoji rain after animation
+      setTimeout(() => {
+        document.body.removeChild(emojiRain);
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* Elegant and Official Website Theme for Happiness Quiz */
+
+:root {
+  --bg: #f8f9fa; /* Soft, elegant background */
+  --card: #ffffff; /* Clean white for cards */
+  --accent: #6c5ce7; /* Elegant purple accent */
+  --accent-hover: #5a4fcf; /* Darker purple on hover */
+  --muted: #636e72; /* Muted text color */
+  --text-primary: #2d3436; /* Dark text for readability */
+  --text-secondary: #636e72; /* Secondary text */
+  --border: #dfe6e9; /* Subtle borders */
+  --shadow: rgba(0, 0, 0, 0.1); /* Soft shadows for depth */
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Professional font */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: url('matahari.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.container {
+  width: min(800px, 95%);
+  background: var(--card);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 40px var(--shadow);
+  text-align: center;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 28px;
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+p.lead {
+  color: var(--muted);
+  margin: 0 0 30px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.question {
+  font-size: 22px;
+  margin: 30px 0;
+  padding: 25px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(108, 92, 231, 0.05), rgba(108, 92, 231, 0.02));
+  color: var(--text-primary);
+  border: 1px solid rgba(108, 92, 231, 0.1);
+  font-weight: 500;
+}
+
+.choices {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+button.choice {
+  padding: 15px 30px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  min-width: 150px;
+  text-transform: capitalize;
+}
+
+button.primary {
+  background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 25px rgba(108, 92, 231, 0.3);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+button.primary:hover {
+  background: linear-gradient(135deg, var(--accent-hover) 0%, #6b21a8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(108, 92, 231, 0.4);
+}
+
+button.secondary {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 87, 34, 0.1) 100%);
+  border: 2px solid rgba(255, 193, 7, 0.3);
+  color: #ff5722;
+  position: relative;
+  overflow: hidden;
+}
+
+button.secondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+button.secondary:hover::before {
+  left: 100%;
+}
+
+button.secondary:hover {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.2) 0%, rgba(255, 87, 34, 0.2) 100%);
+  color: #e65100;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.2);
+}
+
+.meta {
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.final {
+  font-size: 24px;
+  color: var(--accent);
+  font-weight: 700;
+  margin-top: 20px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tiny {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.reset {
+  margin-top: 25px;
+  background: transparent;
+  border: 2px dashed var(--border);
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.reset:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+/* Emoji Rain Effect */
+.emoji-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.emoji {
+  position: absolute;
+  font-size: 2rem;
+  animation: fall 3s linear forwards;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 30px 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .question {
+    font-size: 18px;
+    padding: 20px;
+  }
+
+  .choices {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  button.choice {
+    width: 100%;
+    max-width: 250px;
+  }
+}
